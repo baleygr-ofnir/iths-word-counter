@@ -3,7 +3,7 @@ const fs = require('fs');
 function readInput() {
   const args = process.argv.slice(2);
   if (args.length > 0) {
-    return args.join(' ');
+    return args.join(' ').toLowerCase();
   }
 
   const data = fs.readFileSync(0, 'utf8');
@@ -12,7 +12,7 @@ function readInput() {
 
 function splitIntoWords(text) {
   // TODO: handle multiple spaces, punctuation, and case normalization.
-  return text.toLowerCase().split(' ');
+  return text.split(' ');
 }
 
 function countUnique(words) {
