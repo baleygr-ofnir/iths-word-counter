@@ -7,12 +7,12 @@ function readInput() {
   }
 
   const data = fs.readFileSync(0, 'utf8');
-  return data.replace(/\r?\n/g, ' ');
+  return data.replace(/\r?\n/g, ' ').trim();
 }
 
 function splitIntoWords(text) {
   // TODO: handle multiple spaces, punctuation, and case normalization.
-  return text.split(' ');
+  return text.toLowerCase().split(' ');
 }
 
 function countUnique(words) {
@@ -27,7 +27,7 @@ function main() {
   const totalWords = words.length;
   const uniqueWords = countUnique(words);
 
-  console.log(`Total words: ${totalWords}`);
+  console.log(`\nTotal words: ${totalWords}`);
   console.log(`Unique words: ${uniqueWords}`);
 }
 
