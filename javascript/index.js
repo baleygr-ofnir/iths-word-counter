@@ -3,7 +3,7 @@ const fs = require('fs');
 function readInput() {
   const args = process.argv.slice(2);
   if (args.length > 0) {
-    return args.join(' ').toLowerCase();
+    return args.join(' ').toLowerCase()
   }
 
   const data = fs.readFileSync(0, 'utf8');
@@ -24,11 +24,14 @@ function main() {
   const text = readInput();
   const words = splitIntoWords(text);
 
+  const sortera = words.sort((a, b) => a.localeCompare(b, "sv"));
+
   const totalWords = words.length;
   const uniqueWords = countUnique(words);
 
   console.log(`\nTotal words: ${totalWords}`);
   console.log(`Unique words: ${uniqueWords}`);
+  console.log("sort word: "+ sortera)
 }
 
 main();
